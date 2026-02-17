@@ -16,6 +16,19 @@ bidder1Btn.addEventListener('click', () => placeBid('Bidder 1', bidder1Input));
 bidder2Btn.addEventListener('click', () => placeBid('Bidder 2', bidder2Input));
 clearBtn.addEventListener('click', clearBids);
 
+// Load bids from localStorage on page load
+function loadBidsFromStorage() {
+    const storedBids = localStorage.getItem('auctionBids'); //this is the key that is used to store the bids in localStorage, and this retrieves it when the page loads
+    if (storedBids) {
+        bids = JSON.parse(storedBids);
+    }
+}
+
+// Save bids to localStorage
+function saveBidsToStorage() {
+    localStorage.setItem('auctionBids', JSON.stringify(bids));
+}
+
 // Place Bid Function
 function placeBid(bidderName, inputElement) {
     const bidAmount = parseFloat(inputElement.value); //parseFloat allows for decimal input and converts it to a number
@@ -50,6 +63,9 @@ function placeBid(bidderName, inputElement) {
 
     // Update display
     updateDisplay(); //this calls the function to update the display after a new bid is placed
+    
+    // Save bids to localStorage
+    saveBidsToStorage();
 }
 
 // Clear Bids Function just so the button clears the bid history and resets the display
@@ -63,7 +79,12 @@ function clearBids() {
         bids = [];
         bidder1Input.value = '';
         bidder2Input.value = '';
-        updateDisplay();
+        // Remove from localStorage
+        localStorage.removeItem('auctionBids'); //this removes the bids from localStorage when the clear button is clicked, ensuring that the bid history is cleared even if the page is refreshed
+        // Clear display and reset to no bids state
+        historyList.innerHTML = '<p class="empty-state">No bids yet</p>';
+        winnerName.textContent = '-';
+        winnerBid.textContent = '$0.00';
     }
 }
 
@@ -103,6 +124,7 @@ function updateDisplay() {
     }
 }
 
-// Initial display
+
+loadBidsFromStorage(); //this calls the function to load the bids from localStorage when the page loads, so that the bid history is preserved even if the page is refreshed
 updateDisplay();
 console.log('Auction app initialized');
