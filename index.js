@@ -69,11 +69,11 @@ function clearBids() {
 function updateDisplay() {
     // Update history list
     if (bids.length === 0) {
-        historyList.innerHTML = '<p class="empty-state">No bids yet</p>';
+        historyList.innerHTML = '<p class="empty-state">No bids yet</p>'; //place holder text when there are no bids, and adds a class for styling
     } else {
         historyList.innerHTML = bids
             .map((bid) => `<p>${bid.bidder}: $${bid.amount.toFixed(2)} (${bid.timestamp})</p>`)
-            .join('');
+            .join(''); //maps through the bids array and creates a string of HTML for each bid, showing the bidder name, amount, and timestamp, and then joins them together to display in the history list
     }
 
     // Update highest bidder
