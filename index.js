@@ -35,6 +35,8 @@ function placeBid(bidderName, inputElement) {
         }
     }
 
+    
+
     // Add bid to history and timestamp
     bids.push({
         bidder: bidderName,
@@ -84,8 +86,20 @@ function updateDisplay() {
         const highest = bids.reduce((prev, current) =>
             prev.amount > current.amount ? prev : current
         );
-        winnerName.textContent = highest.bidder;
-        winnerBid.textContent = `$${highest.amount.toFixed(2)}`;
+        
+        // Check for tie - if there are multiple bids with the same highest amount
+        const tiedBids = bids.filter(bid => bid.amount === highest.amount); //classing the tiedBids variable to filter through the bids array and return an array of bids that have the same amount as the highest bid
+        
+        if (tiedBids.length > 1) {
+            // Handle tie case
+            const tiedBidders = tiedBids.map(bid => bid.bidder).join(' & '); //maps through the tiedBids array and creates a string of bidder names separated by ' & '
+            winnerName.textContent = `TIE: ${tiedBidders}`; //sets the winnerName text content to show that there is a tie and lists the tied bidders
+            winnerBid.textContent = `$${highest.amount.toFixed(2)}`; //sets the winnerBid text content to show the amount of the highest bid, even in a tie situation
+        } else {
+            // No tie - normal case
+            winnerName.textContent = highest.bidder; //ignores the tie case and just shows the highest bidder's name if there is no tie
+            winnerBid.textContent = `$${highest.amount.toFixed(2)}`;
+        }
     }
 }
 
