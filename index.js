@@ -1,7 +1,7 @@
 // Base bidder data structure
 let bids = [];
 
-// DOM Elements that will be interacted with
+// DOM Elements that will be interacted with or named "classes" like in HTML for display purposes
 const bidder1Input = document.getElementById('bidder1Input');
 const bidder1Btn = document.getElementById('bidder1Btn');
 const bidder2Input = document.getElementById('bidder2Input');
@@ -24,7 +24,7 @@ function loadBidsFromStorage() {
     }
 }
 
-// Save bids to localStorage
+// Save bids to localStorage so that the bid history is preserved even if the page is refreshed, and this is called whenever a new bid is placed or when the bids are cleared
 function saveBidsToStorage() {
     localStorage.setItem('auctionBids', JSON.stringify(bids));
 }
