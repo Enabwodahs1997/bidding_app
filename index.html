@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid App</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Bid App</h1>
+
+        <!-- Bid History Display -->
+        <div class="bid-history">
+            <h2>Bid History</h2>
+            <div id="historyList" class="history-list">
+                <p class="empty-state">No bids yet</p>
+            </div>
+        </div>
+
+        <!-- Bidder Input Rows -->
+        <div class="bidders-section">
+            <!-- Bidder 1 -->
+            <div class="bidder-row">
+                <label for="bidder1Input">Bidder 1</label>
+                <input type="number" id="bidder1Input" placeholder="Enter bid amount" min="0" step="0.01">
+                <button id="bidder1Btn" class="btn btn-place">Place Bid</button>
+            </div>
+
+            <!-- Bidder 2 -->
+            <div class="bidder-row">
+                <label for="bidder2Input">Bidder 2</label>
+                <input type="number" id="bidder2Input" placeholder="Enter bid amount" min="0" step="0.01">
+                <button id="bidder2Btn" class="btn btn-place">Place Bid</button>
+            </div>
+        </div>
+
+        <!-- Clear Bids Button -->
+        <button id="clearBtn" class="btn btn-clear">Clear Bids</button>
+
+        <!-- Highest Bidder Display -->
+        <div class="highest-bidder">
+            <h2>Highest Bidder</h2>
+            <div class="winner-info">
+                <p id="winnerName" class="winner-name">-</p>
+                <p id="winnerBid" class="winner-bid">$0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
